@@ -1,0 +1,94 @@
+:root {
+  --bg-color: #1e1e2e;
+  --main-color: #fab387;
+  --caret-color: #fab387;
+  --sub-color: #585b70;
+  --text-color: #cdd6f4;
+  --error-color: #f38ba8;
+  --sub-alt-color: #313244;
+  
+  font-family: 'JetBrains Mono', monospace;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.typing-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 900px;
+}
+
+/* --- STATS --- */
+.stats-container {
+  display: flex;
+  gap: 4rem;
+  font-size: 3rem;
+  color: var(--main-color);
+  font-weight: 800;
+}
+
+.stat-item span {
+  font-size: 0.9rem;
+  color: var(--sub-color);
+  display: block;
+  text-transform: uppercase;
+}
+
+/* --- ZONE DE TEXTE --- */
+.word-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  position: relative;
+  min-height: 120px;
+}
+
+.word { display: inline-block; margin-right: 0.6rem; white-space: nowrap; }
+.letter { color: var(--sub-color); letter-spacing: -0.02rem; }
+.letter.correct { color: var(--text-color); }
+.letter.incorrect { color: var(--error-color); border-bottom: 2px solid var(--error-color); }
+
+.custom-caret {
+  position: absolute;
+  width: 2.5px;
+  background-color: var(--caret-color);
+  transition: all 0.08s linear;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* --- CLAVIER --- */
+.keyboard { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 2rem; }
+.keyboard-row { display: flex; gap: 6px; }
+.key {
+  width: 45px; height: 45px;
+  background: var(--sub-alt-color);
+  border-radius: 6px;
+  display: flex; justify-content: center; align-items: center;
+  color: var(--sub-color);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  transition: 0.1s;
+}
+.key.highlight { background: var(--main-color); color: #1e1e2e; transform: scale(1.1); }
+.key.space { width: 300px; }
+
+/* --- MODAL --- */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+  display: flex; justify-content: center; align-items: center; z-index: 100;
+}
+.modal-content { background: var(--sub-alt-color); padding: 3rem; border-radius: 12px; text-align: center; }
+.value { font-size: 4rem; color: var(--main-color); display: block; }
+.restart-btn { background: var(--main-color); border: none; padding: 1rem 2rem; cursor: pointer; font-weight: bold; margin-top: 1rem; border-radius: 4px; }
